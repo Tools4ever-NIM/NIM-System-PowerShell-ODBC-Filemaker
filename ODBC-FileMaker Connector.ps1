@@ -575,7 +575,7 @@ function Invoke-odbcCommand {
             $adapter = New-Object System.Data.Odbc.OdbcDataAdapter($Command)
             $table   = New-Object System.Data.DataTable
             [void]$adapter.Fill($table)
-            return ,$table.Rows
+            return $table.Rows | Select-Object $table.Columns.ColumnName
         }
         catch [System.OverflowException] {
             Write-Warning "$LogPrefix OverflowException on Fill – probing columns..."
